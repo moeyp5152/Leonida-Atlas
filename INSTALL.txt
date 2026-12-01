@@ -1,0 +1,9 @@
+LEONIDA ATLAS — INSTALLABLE WEB APP
+Do not open index.html in the iPhone Files preview. It must be served over HTTPS.
+1. Create a GitHub repository (public if using free GitHub Pages).
+2. Upload index.html, manifest.webmanifest, sw.js, and both PNG icons to the repository root.
+3. In Settings > Pages, select Deploy from a branch, main, / (root), then Save.
+4. Open the published Pages URL in Safari on your iPhone.
+5. Share > Add to Home Screen > Add (enable Open as Web App if shown).
+The app shell works offline after the first successful online load; external map data requires internet unless already cached. Progress is local to the installed app; use JSON export/import for backups.
+Existing game content and the community data feed are inherited from the previous atlas and have not been independently verified.
