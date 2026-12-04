@@ -1,8 +1,5 @@
-const CACHE = 'leonida-app-v3';
-const SHELL = ['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
-self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
-self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('leonida-app-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch', event => {
- const r=event.request; if(r.method!=='GET'||new URL(r.url).origin!==self.location.origin)return;
- event.respondWith(fetch(r).then(response=>{if(response.ok){const copy=response.clone();event.waitUntil(caches.open(CACHE).then(c=>c.put(r,copy)));}return response;}).catch(async()=>{const cached=await caches.match(r);if(cached)return cached;if(r.mode==='navigate')return await caches.match('./index.html')||Response.error();return Response.error();}));
-});
+const CACHE='leonida-app-v4';
+const SHELL=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./data/v3-map.svg','./data/v3-labels.json','./data/v3-index.json',...Array.from({length:5},(_,i)=>'./data/v3-'+i+'.json')];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('leonida-app-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{let r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==self.location.origin)return;let u=new URL(r.url);if(u.pathname.includes('/data/v3-')){e.respondWith(caches.open(CACHE).then(async c=>{let hit=await c.match(r);if(hit)return hit;let res=await fetch(r);if(res.ok)await c.put(r,res.clone());return res}));return}e.respondWith(fetch(r).then(async res=>{if(res.ok){let c=await caches.open(CACHE);await c.put(r,res.clone())}return res}).catch(async()=>await caches.match(r)||(r.mode==='navigate'?await caches.match('./index.html'):null)||Response.error()))});
