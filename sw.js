@@ -1,4 +1,4 @@
-const CACHE='leonida-app-v4';
+const CACHE='leonida-app-v4.1';
 const SHELL=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./data/v3-map.svg','./data/v3-labels.json','./data/v3-index.json',...Array.from({length:5},(_,i)=>'./data/v3-'+i+'.json')];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('leonida-app-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
